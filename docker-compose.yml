@@ -1,11 +1,13 @@
+
 services:
+  # 1. PostgreSQL database
   postgres:
     image: postgres:16-alpine
     container_name: vertex_erp_postgres
     restart: unless-stopped
     environment:
       POSTGRES_USER: vertex_user
-      POSTGRES_PASSWORD: vertex_dev_password
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in root .env}"
       POSTGRES_DB: vertex_erp_dev
     ports:
       - "5432:5432"
@@ -17,13 +19,47 @@ services:
       timeout: 5s
       retries: 5
 
+  # 2. Mailpit email testing
   mailpit:
     image: axllent/mailpit:latest
     container_name: vertex_erp_mailpit
     restart: unless-stopped
     ports:
-      - "1025:1025" # SMTP server for NestJS
-      - "8025:8025" # Web UI to inspect password-reset emails
+      - "1025:1025"
+      - "8025:8025"
+
+  # 3. NestJS backend
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: vertex_erp_backend
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+    command: sh -c "npx prisma migrate deploy && npm run start:prod"
+
+  # 4. React frontend served by Nginx
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: /api/v1
+    container_name: vertex_erp_frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
 
 volumes:
   vertex_postgres_data:
