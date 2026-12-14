@@ -17,8 +17,20 @@ export function AppLayout() {
       />
       <div className="flex flex-1 flex-col min-w-0">
         <TopNavbar onOpenMobileSidebar={() => setMobileOpen(true)} />
-        <main className="flex-1 p-4 lg:p-6">
-          <Outlet />
+        <main className="relative flex-1 p-4 lg:p-6 overflow-x-hidden">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none fixed inset-0 z-0 flex items-center justify-center select-none lg:pl-64"
+          >
+            <img
+              src="/vertex-logo.png"
+              alt=""
+              className="w-64 sm:w-80 lg:w-[440px] h-auto object-contain opacity-[0.04]"
+            />
+          </div>
+          <div className="relative z-10">
+            <Outlet />
+          </div>
         </main>
       </div>
     </div>

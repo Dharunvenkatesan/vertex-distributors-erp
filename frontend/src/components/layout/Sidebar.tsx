@@ -147,22 +147,23 @@ export function Sidebar({
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex flex-col bg-[#101D35] text-white transition-all duration-200 lg:static ${
-          collapsed ? 'w-16' : 'w-64'
-        } ${mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}
+        className={`fixed inset-y-0 left-0 z-40 flex flex-col bg-[#101D35] text-white transition-all duration-200 lg:static ${collapsed ? 'w-16' : 'w-64'
+          } ${mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}
       >
         {/* Brand Header */}
-        <div className="flex h-16 items-center justify-between border-b border-white/10 px-4">
-          <div className="flex items-center gap-3 overflow-hidden">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#2563EB] text-xs font-bold text-white">
-              VD
+        <div className="flex h-16 items-center justify-between border-b border-white/10 px-3">
+          <div className="flex items-center overflow-hidden">
+            <div className="flex items-center justify-center rounded-lg bg-white/95 px-2 py-1 shadow-xs">
+              <img
+                src="/vertex-logo.png"
+                alt="Vertex Distributors"
+                className={
+                  collapsed
+                    ? 'h-6 w-8 object-contain shrink-0'
+                    : 'h-8 w-auto max-w-[160px] object-contain shrink-0'
+                }
+              />
             </div>
-            {!collapsed && (
-              <div className="truncate">
-                <p className="text-sm font-semibold leading-tight">Vertex ERP</p>
-                <p className="text-[11px] text-slate-400">Distributors</p>
-              </div>
-            )}
           </div>
 
           <button
@@ -193,10 +194,9 @@ export function Sidebar({
                 to={item.to}
                 onClick={onCloseMobile}
                 className={({ isActive }) =>
-                  `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
-                    isActive
-                      ? 'bg-[#2563EB] text-white'
-                      : 'text-slate-300 hover:bg-white/10 hover:text-white'
+                  `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${isActive
+                    ? 'bg-[#2563EB] text-white'
+                    : 'text-slate-300 hover:bg-white/10 hover:text-white'
                   }`
                 }
                 title={collapsed ? item.label : undefined}

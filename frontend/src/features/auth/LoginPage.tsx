@@ -41,16 +41,25 @@ export function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F4F6FA] flex items-center justify-center p-6">
-      <div className="w-full max-w-md bg-white border border-[#E2E8F0] rounded-xl shadow-sm p-8">
-        <div className="flex items-center gap-3 mb-6">
-          <div className="w-10 h-10 rounded-lg bg-[#101D35] text-white flex items-center justify-center font-bold text-sm">
-            VD
-          </div>
-          <div>
-            <h1 className="text-lg font-semibold text-[#172033]">Vertex Distributors</h1>
-            <p className="text-xs text-[#64748B]">Internal Enterprise ERP Portal</p>
-          </div>
+    <div className="relative min-h-screen bg-[#F4F6FA] flex items-center justify-center p-6 overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0 flex items-center justify-center select-none"
+      >
+        <img
+          src="/vertex-logo.png"
+          alt=""
+          className="w-72 sm:w-96 lg:w-[520px] h-auto object-contain opacity-[0.04]"
+        />
+      </div>
+      <div className="relative z-10 w-full max-w-md bg-white border border-[#E2E8F0] rounded-xl shadow-sm p-8">
+        <div className="mb-6 flex flex-col items-start gap-1.5">
+          <img
+            src="/vertex-logo.png"
+            alt="Vertex Distributors"
+            className="h-11 w-auto object-contain"
+          />
+          <p className="text-xs text-[#64748B]">Internal Enterprise ERP Portal</p>
         </div>
 
         <h2 className="text-xl font-semibold text-[#172033] mb-1">Employee Sign In</h2>
